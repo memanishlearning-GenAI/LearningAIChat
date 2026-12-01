@@ -9,7 +9,7 @@ def fetch_users():
             timeout=10
         )
 
-        print(response.raise_for_status())
+        response.raise_for_status()
         #print(response.status_code)
 
         users = response.json()
@@ -27,12 +27,20 @@ def fetch_users():
            ''' 
     except requests.exceptions.Timeout:
         print("Timeout occured")
+        return []
         
     except requests.exceptions.HTTPError as e:
         print(f"Http error {e}")
+        return []
         
+    except requests.exceptions.JSONDecodeError as e:
+        print(f"Invalid JSON response: {e}")
+        return []
+
     except requests.exceptions.InvalidURL as e:
         print(f"Invalid URl {e}") 
+        return []
     
     except requests.exceptions.RequestException as e:
         print(f"Invalid Request Exception {e}") 
+        return []
